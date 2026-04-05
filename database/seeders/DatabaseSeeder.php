@@ -1,0 +1,56 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        User::query()->updateOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin SDI',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+                'remember_token' => Str::random(10),
+                'role' => 'admin',
+                'is_admin' => true,
+            ]
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+                'remember_token' => Str::random(10),
+                'role' => 'user',
+                'is_admin' => false,
+            ]
+        );
+
+        User::factory()->count(8)->create();
+
+        $this->call([
+            PostSeeder::class,
+            TeacherSeeder::class,
+            ProgramSeeder::class,
+            GallerySeeder::class,
+            GalleryImageSeeder::class,
+            ContactMessageSeeder::class,
+            StudentRegistrationSeeder::class,
+        ]);
+    }
+}
